@@ -11,6 +11,8 @@ image:
   alt: "The RL Primer You'll Finally Understand, Part 3: GAE, from games to agents. The six-square hop game with the step from square 0 to square 1 marked as the move we judge and the critic's forecasts 0.7896, 0.848, 1.24, 1.2, 1.0 and 0 under the squares; that step judged by the real ending in two games, +0.54 and -0.31, and by one move's news, +0.17 in both; the trust dial, lambda = 0.8, between one move's news (0) and the real ending (1); and an agent's answer as four blocks, model text, tool output, model text, tool output. Tags: GAE, a dial between one move's news and the real ending; critic, forecasts every position; agents, tool output in context, out of the loss."
 ---
 
+{% include embed/youtube.html id='fs20Kg6w3dc' %}
+
 > **The series**
 > 1. [GRPO and DeepSeek-R1](/2026/12/rl-primer-1-grpo-deepseek-r1/)
 > 2. [PPO, RLHF, DPO](/2026/12/rl-primer-2-ppo-rlhf-dpo/)
@@ -43,8 +45,6 @@ def gae(rewards, values, gamma, lam):     # pads: reward 0, value 0
 ```
 
 It walks the episode backwards. `delta` is the news of one step: the reward plus the critic's next forecast, minus its forecast before the step. The advantage of a step is its own news plus the next step's advantage, shrunk by `gamma * lam`. With `lam = 0` only the step's own news counts; with `lam = 1` everything that actually happened afterwards counts. For a language model scored once at the end, with both set to 1, it gives the score minus the critic's value, $$A_t = S - V_t$$, which is what Part 2 used. The rest of this post is why those four lines are the right ones.
-
-{% include embed/youtube.html id='fs20Kg6w3dc' %}
 
 ## What Parts 1 and 2 built
 
@@ -135,7 +135,6 @@ In code (an excerpt of [`hop_game.py`](/assets/images/rl-primer-3-from-games-to-
 REWARD = [0.0, 0.2, -0.5, 0.0, 0.5, 1.0]   # paid on landing; index = square
 LAST = 5
 MOVES = ["step", "jump"]          # action 0 moves 1 square, action 1 moves 2
-
 
 def move(square, action):
     nxt = min(square + 1 + action, LAST)
@@ -286,7 +285,6 @@ import torch
 
 gen = torch.Generator().manual_seed(0)
 
-
 def play_return(square, gamma=0.9):
     # one game from `square` under the 50/50 policy; returns its G
     G, discount, done = 0.0, 1.0, False
@@ -296,7 +294,6 @@ def play_return(square, gamma=0.9):
         G += discount * r            # + gamma^l r_{t+l}
         discount *= gamma
     return G
-
 
 v = torch.zeros((), requires_grad=True)   # the critic's forecast, square 0
 opt = torch.optim.SGD([v], lr=0.002)
@@ -747,7 +744,6 @@ GAE skips those tokens too. Part 2's `gae` helper needed no mask, because paddin
 ```python
 import torch
 
-
 def verl_gae(token_level_rewards, values, response_mask, gamma, lam):
     nextvalues = 0
     lastgaelam = 0
@@ -765,7 +761,6 @@ def verl_gae(token_level_rewards, values, response_mask, gamma, lam):
 
         advantages_reversed.append(lastgaelam)
     return torch.stack(advantages_reversed[::-1], dim=1)
-
 
 # gen, gen, tool, tool, gen, gen; the score 1 on the last token
 rew = torch.tensor([[0.0, 0.0, 0.0, 0.0, 0.0, 1.0]])

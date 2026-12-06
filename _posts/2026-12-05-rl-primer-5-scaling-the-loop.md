@@ -11,6 +11,8 @@ image:
   alt: "The RL Primer You'll Finally Understand, Part 5: scaling the loop. Two timelines. Synchronous: eight episodes start together, the samplers and the trainer idle until the longest one ends. Fully asynchronous: the sampler lanes packed with episodes in four weights-version colours, new weights pushed after each train block, one episode too old and dropped."
 ---
 
+{% include embed/youtube.html id='232q08DeCV0' %}
+
 > **The series**
 > 1. [GRPO and DeepSeek-R1](/2026/12/rl-primer-1-grpo-deepseek-r1/)
 > 2. [PPO, RLHF, DPO](/2026/12/rl-primer-2-ppo-rlhf-dpo/)
@@ -32,10 +34,6 @@ This post is about running the RL training loop at scale for an agent: the envir
 4. **[Stale data](#stale-data-what-the-ratio-and-the-clip-handle).** In the last two, data was written by older weights. The ratio and the clip from Part 1 handle part of this, and in our sketch [a cap](#the-version-tag-and-the-cap) decides how old is too old.
 5. **[What breaks and what it buys](#what-breaks-the-clips-centre-and-the-decoupled-objective).** In one experiment stale data cut the final score almost in half, and a change to the objective restored it; [all the layouts side by side](#all-the-layouts-compared), with what was measured and which framework defaults to which.
 6. **[Rewards that hold up](#reward-hacking-training-finds-the-shortcut).** Training can find and reinforce gaps in the reward, so [the environment is sealed and checked before training](#sealing-the-environment-and-checking-it-first).
-
-Every formula comes first with its symbols named, and the code follows. The loop is a PyTorch-style sketch (ours); snippets with printed output were run. In the figures, cyan numbers are measured (the source is named in a chip next to them), white chips are what the environment or the tests return, magenta is computed by us, and a dashed outline marks an illustrative value. Weights versions have their own four colours (gold, orange, brown, cream), with the version printed on each piece.
-
-{% include embed/youtube.html id='232q08DeCV0' %}
 
 ## The map: six stops on the loop
 
@@ -522,18 +520,14 @@ groups = {
                 mask=torch.tensor([1, 0, 1])),
 }
 
-
 class actor:                                  # stand-in: only the version
     version = 200
 
-
 cap = 4
-
 
 def lag(group):                           # versions behind the trainer
     oldest = group.version[group.mask == 1].min()  # oldest model token
     return actor.version - oldest         # trainer version - writer's
-
 
 keep = lambda group: lag(group) <= cap    # older groups: dropped, wasted
 for name, g in groups.items():
@@ -667,8 +661,6 @@ In the plain loop, the group baseline is the mean score of eight attempts writte
 ![The scrapy group, its attempts written by v197, v198 and v199, beside a trainer at v200; scores 1, 0, 1, 0, 0, 0, 0, 1 give baseline = 3 / 8 = 0.375, a blend of versions (illustrative, ours).](/assets/images/rl-primer-5-scaling-the-loop/mixed-group.png)
 
 _A mixed-version group: the baseline averages attempts written by three versions._
-
-
 
 <a id="what-asynchronous-training-buys-measured"></a>
 

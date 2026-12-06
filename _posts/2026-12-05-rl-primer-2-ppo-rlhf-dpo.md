@@ -10,6 +10,8 @@ image:
   alt: "The RL Primer You'll Finally Understand, Part 2: PPO, RLHF, DPO. The sampling loop with a reward model as scorer, a critic for the advantage and a frozen reference on a KL leash, and DPO training on chosen and rejected pairs with no sampling"
 ---
 
+{% include embed/youtube.html id='Lz7vKH0hf4M' %}
+
 > **The series**
 > 1. [GRPO and DeepSeek-R1](/2026/12/rl-primer-1-grpo-deepseek-r1/)
 > 2. PPO, RLHF, DPO (this post)
@@ -24,8 +26,6 @@ image:
 This post is about PPO, RLHF and DPO: how each one trains a language model, and why each one exists. [Part 1](/2026/12/rl-primer-1-grpo-deepseek-r1/) built GRPO, the method behind DeepSeek-R1, one part at a time. As Part 1 ran it, it has no critic and no reward model: our example's score came from a short rule. The methods here add parts. PPO, as it is usually run, adds a network that predicts the score before the answer is finished. RLHF adds a network that gives the score when no rule can. And DPO takes the same human preferences and removes the sampling loop altogether. Each part fixes a problem you will have just seen, and each one has a price. We keep the same training loop the whole way and change only the lines each method changes, formula first and code after it.
 
 That order is not the order of history. The setup that popularized RL for language models, in 2022, was the one with the most parts; later methods each dropped a different part. This series starts with the fewest parts and adds one at a time, and the [timeline](#the-timeline) near the end puts everything back in historical order.
-
-{% include embed/youtube.html id='Lz7vKH0hf4M' %}
 
 ## Recap of Part 1
 
@@ -817,7 +817,6 @@ The counts are for the setups shown, with a separate sampler and reference; a sa
 | critic (PPO as usually run) | one answer per prompt; an expectation that changes along the answer; predictions from any point when rewards arrive along the way | a second network, which can be hard to train when the score comes only at the end | RLHF as run in 2022; long multi-step tasks |
 | reward model (RLHF) | scores for answers no rule can check | people to rank; a scorer that can be fooled; a policy that can learn to please | general quality: helpful, clear, polite |
 | DPO | the same pairs with no sampling loop and no reward model | no online exploration | preference tuning on a small budget |
-
 
 In our examples the task's score came only at the end, apart from RLHF's small per-token adjustments. [Part 3](/2026/12/rl-primer-3-from-games-to-agents/), GAE, from Games to Agents, turns on rewards along the way, explains GAE in its general form, and follows PPO to where it came from, games and robots, and then to agents.
 

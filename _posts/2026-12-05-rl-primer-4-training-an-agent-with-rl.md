@@ -11,6 +11,8 @@ image:
   alt: "The RL Primer You'll Finally Understand, Part 4: a scrapy bug, an environment where the sampler writes one episode of tool calls and replies with a mask under it, seven tests, a reward of 1, a group of eight and the actor syncing weights to the sampler."
 ---
 
+{% include embed/youtube.html id='vM8tuh6qAm4' %}
+
 > **The series**
 > 1. [GRPO and DeepSeek-R1](/2026/12/rl-primer-1-grpo-deepseek-r1/)
 > 2. [PPO, RLHF, DPO](/2026/12/rl-primer-2-ppo-rlhf-dpo/)
@@ -31,8 +33,6 @@ In Part 1's loop a model wrote one answer and a short function scored it, and [P
 3. **The update.** [Most groups of eight give no signal at first](#most-groups-of-eight-say-nothing-at-first), and [the advantage changes](#leave-one-out-and-no-division); DeepSWE's recipe adds a few changes for its long runs: [episodes that hit a limit are masked out](#episodes-that-hit-a-limit-are-masked-out), [the loss divides by one fixed number](#one-fixed-divisor-for-every-episode), and [the leash and the clip switch](#no-leash-a-higher-clip-one-update-per-batch).
 
 Then [what the agent scored](#results-42-alone-59-with-a-picker), [how to run ReTool and DeepSWE on verl](#running-retool-and-deepswe-on-verl), a [recap](#recap-every-line-an-agent-changed), and an optional note on [later systems](#since-then). Formulas come first with their symbols named, then the code. The loop is a PyTorch-style sketch (ours); quoted code names its project, file and lines at a pinned commit, and the snippets with printed output were run.
-
-{% include embed/youtube.html id='vM8tuh6qAm4' %}
 
 ## The map: what changes in the loop
 
@@ -535,18 +535,14 @@ mask = torch.zeros(2, t_max)                 # padded to the token limit
 for i, n in enumerate(lengths):
     mask[i, :n] = 1
 
-
 def masked_mean(x, mask):                    # Part 1: over the whole batch
     return (x * mask).sum() / mask.sum()
-
 
 def per_episode_mean(x, mask):               # original GRPO: per answer first
     return ((x * mask).sum(-1) / mask.sum(-1)).mean()
 
-
 def sum_over_const(x, mask, t_max=32768):    # DeepSWE: sum / fixed size
     return ((x * mask).sum(-1) / t_max).mean()
-
 
 for agg in (masked_mean, per_episode_mean, sum_over_const):
     x = torch.ones(2, t_max, requires_grad=True)     # one loss term per token

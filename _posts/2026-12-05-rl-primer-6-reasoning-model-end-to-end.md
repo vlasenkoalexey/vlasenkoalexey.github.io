@@ -11,6 +11,8 @@ image:
   alt: "The RL Primer You'll Finally Understand, Part 6: how a reasoning model is trained, end to end: DeepSeek-R1 and on-policy distillation. The DeepSeek-R1 pipeline map: the base model, the R1-Zero proof run (15.6 -> 77.9), four stages (cold start, reasoning RL, rejection sampling and fine-tuning from the base, RL on all prompts) ending in R1 at 79.8, and distilled students. AIME 2024 pass@1, %, DeepSeek-R1 paper v2. Under it, a student writes and a teacher scores every token."
 ---
 
+{% include embed/youtube.html id='9OdZ2l4xd5M' %}
+
 > **The series**
 > 1. [GRPO and DeepSeek-R1](/2026/12/rl-primer-1-grpo-deepseek-r1/)
 > 2. [PPO, RLHF, DPO](/2026/12/rl-primer-2-ppo-rlhf-dpo/)
@@ -27,8 +29,6 @@ This post follows one reasoning model, DeepSeek-R1, through every stage of its t
 This is the open recipe, published by DeepSeek in the DeepSeek-R1 paper ([arXiv 2501.12948](https://arxiv.org/abs/2501.12948); [Nature, 2025](https://www.nature.com/articles/s41586-025-09422-z)). OpenAI, Google and Anthropic have not published theirs, and nothing in this post describes how their models are trained.
 
 The pipeline listing and the snippets labelled "ours" are written for this post, and every number printed under a snippet comes from running it. The paper has two arXiv versions that differ in places: v1 (January 2025) and v2 (January 2026, the Nature paper with its supplement). Numbers here are from v2 unless v1 is named.
-
-{% include embed/youtube.html id='9OdZ2l4xd5M' %}
 
 ## The map: one base, one proof run, two rounds, and a copy
 
@@ -223,16 +223,13 @@ import re
 
 STORED = "72"           # the clips question's stored answer (GSM8K)
 
-
 def acc(answer):        # accuracy rule: the number in the answer tags
     m = re.search(r"<answer>\s*(.*?)\s*</answer>", answer, re.S)
     return 1.0 if m and m.group(1) == STORED else 0.0
 
-
 def fmt(answer):        # format rule: reasoning inside the think tags,
     ok = re.match(r"\s*<think>.+?</think>\s*\S", answer, re.S)  # then more
     return 1.0 if ok else 0.0
-
 
 ZH = chr(0x56DB) + chr(0x6708)     # "April" in Chinese, built from code points
 clean = ("<think> April: 48. May: half of 48 = 24. Total: 48 + 24 = 72. "
@@ -327,7 +324,6 @@ Say a clips answer, with English as the target, has 40 words of reasoning and fo
 def zh(*codes):                         # a word in Chinese, from code points
     return "".join(map(chr, codes))
 
-
 ZH = {zh(0x56DB, 0x6708): "April", zh(0x4E94, 0x6708): "May",
       zh(0x4E00, 0x534A): "half", zh(0x6240, 0x4EE5): "So"}  # -> English
 a, m, h, s = ZH                         # the four Chinese words
@@ -337,12 +333,10 @@ reasoning = (
     f"{s} the total is 48 + 24 = 72 clips."
 ).split()                               # words = split on spaces
 
-
 def lang(words, is_target=str.isascii):  # R_lang: share of target words
     if not words:                        # no reasoning: 0 (ours)
         return 0.0
     return sum(is_target(w) for w in words) / len(words)
-
 
 k, n = sum(w.isascii() for w in reasoning), len(reasoning)
 english = [ZH.get(w, w) for w in reasoning]    # the same, all English
@@ -393,11 +387,9 @@ candidates = {                           # (reasoning, summary), ours
           "72 clips."),
 }
 
-
 def right(summary, stored="72"):        # the rule: last number vs stored
     numbers = re.findall(r"\d+", summary)
     return bool(numbers) and numbers[-1] == stored    # no number: wrong
-
 
 def readable(reasoning, max_words=200):  # the paper's three filter kinds
     if not reasoning.isascii():          # stand-in (ours): English only
@@ -407,7 +399,6 @@ def readable(reasoning, max_words=200):  # the paper's three filter kinds
     if "`" * 3 in reasoning:           # a fenced code block
         return "code block"
     return None
-
 
 kept = []
 for name, (reasoning, summary) in candidates.items():
@@ -482,14 +473,11 @@ def lang(answer):       # share of the reasoning's words in English
         return 0.0
     return sum(w.isascii() for w in words) / len(words)
 
-
 def helpful_rm(prompt, summary):  # a network in the real run; a stub here
     return 0.8                    # illustrative score, ours
 
-
 def safety_rm(answer):     # reads everything, the reasoning included
     return 1.2             # illustrative score, ours
-
 
 def reward(kind, prompt, answer):  # R = R_reasoning + R_general + R_language
     if kind == "reasoning":                   # R_reasoning = R_rule
@@ -500,7 +488,6 @@ def reward(kind, prompt, answer):  # R = R_reasoning + R_general + R_language
     else:                                     # "safety": the whole answer
         r = safety_rm(answer) + fmt(answer)
     return r + lang(answer)                   # R_language for every kind
-
 
 clips_q = "How many clips did Natalia sell in April and May?"
 clips = "<think> 48 + 24 = 72 </think> <answer> 72 </answer>"
@@ -541,7 +528,6 @@ For the first 1,300 steps of stage 4 it is reasoning prompts and rules, as in st
 def prompt_kinds(step, steps=1700, rm_steps=400):   # prompts_by_step
     general = step >= steps - rm_steps     # the last 400 of 1,700
     return ["reasoning", "general"] if general else ["reasoning"]
-
 
 for step in (0, 1299, 1300, 1699):
     print(f"step {step:4d}: {prompt_kinds(step)}")

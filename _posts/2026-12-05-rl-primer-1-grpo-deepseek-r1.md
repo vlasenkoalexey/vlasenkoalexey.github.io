@@ -10,6 +10,8 @@ image:
   alt: "The RL Primer You'll Finally Understand, Part 1: GRPO and DeepSeek-R1. The loop: eight sampled answers scored 1 0 0 1 0 0 1 0, advantages around the group mean 0.375, the trained actor, a frozen reference on a KL leash, and the weight sync to the sampler."
 ---
 
+{% include embed/youtube.html id='SFqPPQ7K-Sg' %}
+
 > **The series**
 > 1. GRPO and DeepSeek-R1 (this post)
 > 2. [PPO, RLHF, DPO](/2026/12/rl-primer-2-ppo-rlhf-dpo/)
@@ -24,8 +26,6 @@ image:
 RL papers read like another language to me. I can read a PyTorch training loop without thinking about it, but a page of policy-gradient notation takes me a long time, and most of it turns out to be a few dozen lines of code once you find them. So this series translates: it takes one question, how can a language model learn from a score instead of from an answer to copy, and builds the answer one line of code at a time. This first part builds GRPO, the training loop behind DeepSeek-R1. Every formula is stated once with its symbols named, and the code that implements it follows. You only need to know how a language model is trained and what fine-tuning is.
 
 We will not take the methods in the order they were invented. The setup that popularized reinforcement learning for language models, in 2022, was the one with the most parts: the recipe behind ChatGPT. That recipe is RLHF, reinforcement learning from human feedback. Later methods each dropped a different part: DPO, direct preference optimization, dropped the reward model (a network trained to score answers) and the sampling loop; GRPO dropped the critic (a second network that predicts the expected score). This series starts with the fewest parts and adds one at a time, so that every part arrives as the answer to a problem you have just seen. [Part 2](/2026/12/rl-primer-2-ppo-rlhf-dpo/) adds the critic, the reward model and DPO, and its [timeline](/2026/12/rl-primer-2-ppo-rlhf-dpo/#the-timeline) puts everything back in historical order.
-
-{% include embed/youtube.html id='SFqPPQ7K-Sg' %}
 
 Where real code helps, I point at [verl](https://github.com/verl-project/verl), an open-source framework that runs this loop at scale, pinned at commit [`3fdf2b5488`](https://github.com/verl-project/verl/tree/3fdf2b5488); other frameworks have the same steps. Code labelled "ours" is a sketch written for this post.
 
@@ -43,7 +43,6 @@ def extract_solution(solution_str, method="strict"):
             final_answer = solutions[-1].replace(",", "").replace("$", "")
     ...
     return final_answer
-
 
 def compute_score(solution_str, ground_truth, method="strict",
                   format_score=0.0, score=1.0):
