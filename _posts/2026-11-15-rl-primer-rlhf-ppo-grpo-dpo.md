@@ -1,13 +1,26 @@
 ---
 title: "The RL Primer You'll Finally Understand: RLHF, PPO, GRPO, DPO"
 date: 2026-11-15
+hidden: true
 categories: [Machine Learning, Reinforcement Learning]
-tags: [pytorch, reinforcement-learning, rlhf, ppo, grpo, dpo, verl, post-training]
+tags: [rl-primer, pytorch, reinforcement-learning, rlhf, ppo, grpo, dpo, verl, post-training]
 math: true
 image:
   path: /assets/images/rl-primer-rlhf-ppo-grpo-dpo/hero.png
   alt: "The RL Primer You'll Finally Understand: PPO, GRPO and DPO, one prompt followed through the training loop"
 ---
+
+> **Update, December 2026: this primer has been rewritten as a series.** The series goes step by step, with more code and worked examples, and adds GAE, agents, scaling and a full reasoning-model pipeline. Start with Part 1.
+>
+> 1. [GRPO and DeepSeek-R1](/2026/12/rl-primer-1-grpo-deepseek-r1/)
+> 2. [PPO, RLHF, DPO](/2026/12/rl-primer-2-ppo-rlhf-dpo/)
+> 3. [GAE, from Games to Agents](/2026/12/rl-primer-3-from-games-to-agents/)
+> 4. [Training an Agent with RL: ReTool and DeepSWE](/2026/12/rl-primer-4-training-an-agent-with-rl/)
+> 5. [Scaling the Loop](/2026/12/rl-primer-5-scaling-the-loop/)
+> 6. [How a Reasoning Model Is Trained: DeepSeek-R1 and On-Policy Distillation](/2026/12/rl-primer-6-reasoning-model-end-to-end/)
+>
+> Videos: [the RL Primer playlist](https://www.youtube.com/playlist?list=PLeIRgjzoRB9k). All parts: [posts tagged rl-primer](/tags/rl-primer/). The original post is kept below as it was.
+{: .prompt-info }
 
 RL papers read like another language to me. I can read a PyTorch training loop without thinking about it, but a page of policy-gradient notation takes me a long time, and most of it turns out to be a few dozen lines of code once you find them. So I took one math question, followed it through the training loop of an open-source RL framework, and wrote down every model in the loop, what it computes, and every number that moves between them. This post is that walk-through: each formula is stated once with its symbols named, and the code that implements it follows.
 
@@ -257,7 +270,7 @@ Steps 1 and 3 reuse things covered elsewhere in this post: step 1 is ordinary fi
 
 ## The reward model: from rankings to a scorer
 
-The **reward model** is a language model with its output layer swapped. A language model ends in a layer that turns the last hidden state into one score per vocabulary entry. The reward model replaces that layer with a head that outputs a single number. It reads a prompt and a finished answer in one forward pass and returns one scalar: how much a labeler would like this answer. In InstructGPT it was a 6B-parameter GPT-3 model, started from pretrained weights so that it already understands the text it is judging.
+The **reward model** is a language model with its output layer swapped. A language model ends in a layer that turns the last hidden state into one score per vocabulary entry. The reward model replaces that layer with a head that outputs a single number. It reads a prompt and a finished answer in one forward pass and returns one scalar: how much a labeler would like this answer. In InstructGPT it was a 6B-parameter GPT-3 model, started from the fine-tuned model of step 1 with its output layer removed, so that it already understands the text it is judging.
 
 ![The reward model is a language model whose unembedding layer is replaced by a scalar head; one comparison trains it with a pairwise sigmoid loss](/assets/images/rl-primer-rlhf-ppo-grpo-dpo/reward-model.png)
 
@@ -434,18 +447,71 @@ What does a score mean? On its own, nothing: only differences enter the loss, so
 
 The first is the data. The answers the labelers ranked were not written by people. They were sampled from models, such as the policy from step 1 of the recipe, so the reward model learned to judge the kind of text a policy produces.
 
-The second is the loop. Once trained, the reward model is frozen, and in step 3 of the recipe it takes the place of the rule. In the loop from the top of the post, only the scoring line changes:
+The second is the loop. Once trained, the reward model is frozen, and in step 3 of the recipe it takes the place of the rule. The policy writes answers to a new prompt that no person will look at, and the reward model returns one number per answer, its estimate of how much a labeler would like it.
+
+That number is not used as it is. A reward model's score has no fixed zero, so a 0.5 says nothing by itself: 0.5 where 2.0 was expected is a bad answer, and 0.5 where -1.0 was expected is a good one. As in the Advantage section, the policy is trained on the advantage, the score minus the score that was expected.
+
+In RLHF as it was actually run, the expected score comes from a third network, the **critic**. This is because RLHF's RL algorithm was PPO, and a critic is part of PPO.
+
+In short: the critic learns alongside the policy and predicts the score the policy currently gets on a prompt. The reward model cannot give that number. It is frozen and knows nothing about the policy; it only judges the text put in front of it. The usual score is a fact about the policy, and it moves as the policy improves.
+
+A grader and a record of your marks make the same pair. The grader reads your essay and gives it 70. Whether 70 is good for you depends on your usual mark: it is great if you usually get 50 and poor if you usually get 90. The grader is the reward model. The record of your usual mark, updated after every essay, is the critic.
+
+The critic is trained on the reward model's scores, so it can look like a second copy of the reward model. It is not, and the difference is in **what each one is allowed to see**. The reward model reads the prompt and the finished answer. The critic reads the prompt only, before any answer exists, and predicts the score that this policy's answer will get. (In full PPO it also reads the part of the answer written so far, never the part still to come.)
+
+| | Reward model | Critic |
+|---|---|---|
+| sees | the prompt and the finished answer | the prompt only |
+| question it answers | how good is this answer? | what score does this policy usually get on this prompt? |
+| trained on | people's rankings | the reward model's scores |
+| trained when | before the RL loop; then frozen | during the RL loop, alongside the policy |
+
+This is why the reward model cannot do the critic's job. Asked for the expected score, it can only score the finished answer again, and the advantage, a score minus the same score, would be zero for every answer. And if the critic were shown the finished answer, it would learn to copy the reward model, with the same result. The advantage carries information only because one number is given after reading the answer and the other before.
+
+Since the critic sees no answer, the same prompt gets many different scores over training, one for each answer the policy writes. The best single prediction for all of them is their average. So the critic learns, for each prompt, the average score of the current policy: a learned version of the mean that the Advantage section computed by hand.
+
+Why not just compute that mean? Because a mean needs several answers to the same prompt. PPO does not ask for that: a batch can hold many different prompts with one answer each, and a mean across different prompts is not a fair expectation. Take two prompts, one easy, where this policy usually scores 2.0, and one hard, where it usually scores -1.0, and an answer to each that scores 0.5:
+
+| | Score | Batch mean as `expected` | Critic as `expected` | Advantage with the critic |
+|---|---|---|---|---|
+| easy prompt | 0.5 | 0.5 | 2.0 | -1.5, worse than usual |
+| hard prompt | 0.5 | 0.5 | -1.0 | +1.5, better than usual |
+
+With the batch mean both advantages are zero and nothing is learned. The critic tells the two cases apart with one answer per prompt. GRPO later makes the opposite trade: it samples several answers per prompt, takes their mean, and drops the critic.
+
+The critic is trained by plain regression. It predicts a score from the prompt, the policy writes an answer, the reward model scores it, and the critic's loss is the squared difference. With $$V$$ the critic's prediction and $$R$$ the reward model's score:
+
+$$ L_{\text{critic}} = \tfrac{1}{2} \, (V - R)^2 $$
+
+Early on its predictions are poor and the advantages are noisy; as it learns what this policy usually scores on each kind of prompt, the advantages come to mean "better or worse than usual". InstructGPT started the critic from the trained reward model's weights, so that it began with some idea of the scores. One step of the loop, with both networks that train (a sketch, ours):
 
 ```python
-answers = sampler.generate(prompt, n=8)      # the policy writes answers
-# before: a rule.  now: the frozen reward model, one forward pass per answer
+def to_advantages(scores, expected):
+    # advantage = score minus the score that was expected.
+    # For intuition you can set expected = scores.mean(), as the Advantage
+    # section did. That also trains, but it is not RLHF as it was run:
+    # RLHF used PPO, and PPO takes `expected` from a critic network.
+    return scores - expected
+
+# a batch of different prompts, one answer each
+answers = sampler.generate(prompts)          # the policy writes answers
 with torch.no_grad():
-    scores = [reward_model(prompt, a) for a in answers]
-adv = to_advantages(scores, expected)        # exactly as before
+    # the frozen reward model reads prompt AND answer: one score each
+    scores = reward_model(prompts, answers)
+    # the critic reads the prompt ONLY: the score it expects there
+    expected = critic(prompts)
+
+# train the policy: weight each answer's tokens by its advantage
+adv = to_advantages(scores, expected)
 loss = -(adv * model.log_prob(answers)).mean()
+loss.backward(); optimizer.step()
+
+# train the critic: move its predictions toward the scores it just saw
+critic_loss = 0.5 * ((critic(prompts) - scores) ** 2).mean()
+critic_loss.backward(); critic_optimizer.step()
 ```
 
-The policy writes answers to a new prompt that no person will look at. The reward model returns one number per answer, its estimate of how much a labeler would like it. From there the scores are treated exactly like the rule's 1s and 0s in the [Advantage](#advantage-rl-is-weighted-fine-tuning) section: subtract the expected score to get the advantage, and use the advantage as the weight on the answer's tokens. The subtraction matters even more here than with a rule. A reward model's score has no fixed zero, so a 0.5 says nothing by itself; 0.5 where 2.0 was expected is a bad answer, and 0.5 where -1.0 was expected is a good one.
+The sketch leaves out three things that the PPO section adds: the real critic also predicts a value after every token of the answer, from the prompt and the tokens so far; the policy's loss also has a ratio and a clip; and a small penalty keeps the policy close to the model it started from.
 
 So the path from a person to a weight update is: ranking -> reward model -> score -> advantage -> weight on the policy's own tokens.
 
