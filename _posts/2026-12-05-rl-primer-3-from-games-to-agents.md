@@ -11,8 +11,6 @@ image:
   alt: "The RL Primer You'll Finally Understand, Part 3: GAE, from games to agents. The six-square hop game with the step from square 0 to square 1 marked as the move we judge and the critic's forecasts 0.7896, 0.848, 1.24, 1.2, 1.0 and 0 under the squares; that step judged by the real ending in two games, +0.54 and -0.31, and by one move's news, +0.17 in both; the trust dial, lambda = 0.8, between one move's news (0) and the real ending (1); and an agent's answer as four blocks, model text, tool output, model text, tool output. Tags: GAE, a dial between one move's news and the real ending; critic, forecasts every position; agents, tool output in context, out of the loss."
 ---
 
-{% include embed/youtube.html id='fs20Kg6w3dc' %}
-
 > **The series**
 > 1. [GRPO and DeepSeek-R1](/2026/12/rl-primer-1-grpo-deepseek-r1/)
 > 2. [PPO, RLHF, DPO](/2026/12/rl-primer-2-ppo-rlhf-dpo/)
@@ -23,6 +21,8 @@ image:
 > 
 > Videos: [the RL Primer playlist](https://www.youtube.com/playlist?list=PLeIRgjzoRB9k). All parts: [posts tagged rl-primer](/tags/rl-primer/).
 {: .prompt-info }
+
+{% include embed/youtube.html id='fs20Kg6w3dc' %}
 
 This post is about GAE, the generalized advantage estimator: how PPO judges each move. In Parts 1 and 2 every answer got one score, at the end, and two knobs, the discount $$\gamma$$ (gamma) and the blend $$\lambda$$ (lambda), were set to 1. Here we go back to where PPO came from, a game with a reward after every move, and turn both knobs back on. GAE is a dial between trusting what actually happened and trusting the critic's forecast. We build it from the intuition down, run its code on a six-square game, train PPO on that game (a few seconds on a CPU), and follow the same function to language models and to agents that call tools.
 

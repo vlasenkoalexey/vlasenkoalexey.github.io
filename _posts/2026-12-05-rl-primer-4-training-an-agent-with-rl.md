@@ -11,8 +11,6 @@ image:
   alt: "The RL Primer You'll Finally Understand, Part 4: a scrapy bug, an environment where the sampler writes one episode of tool calls and replies with a mask under it, seven tests, a reward of 1, a group of eight and the actor syncing weights to the sampler."
 ---
 
-{% include embed/youtube.html id='vM8tuh6qAm4' %}
-
 > **The series**
 > 1. [GRPO and DeepSeek-R1](/2026/12/rl-primer-1-grpo-deepseek-r1/)
 > 2. [PPO, RLHF, DPO](/2026/12/rl-primer-2-ppo-rlhf-dpo/)
@@ -23,6 +21,8 @@ image:
 > 
 > Videos: [the RL Primer playlist](https://www.youtube.com/playlist?list=PLeIRgjzoRB9k). All parts: [posts tagged rl-primer](/tags/rl-primer/).
 {: .prompt-info }
+
+{% include embed/youtube.html id='vM8tuh6qAm4' %}
 
 This post is about training an agent with reinforcement learning: a model that calls tools, runs code and tests, and works through a long episode before it gets a single score. Here is the kind of task it trains on. In scrapy, a Python library that handles web responses, a response whose content type is `application/json-amazonui-streaming` comes back as a plain `Response`, not as a `TextResponse`. The fix in the code is one line: add that type to a table of known types. The check is seven tests: one fails on the buggy code and must start passing, six already pass and must keep passing. The agent gets the issue text and a copy of the repository. It searches, reads files, edits them, runs commands, and decides when it is done. Then the seven tests run, and the whole episode gets one number: 1 if all seven pass, 0 if any one fails.
 

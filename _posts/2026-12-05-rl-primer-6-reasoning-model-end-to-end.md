@@ -11,8 +11,6 @@ image:
   alt: "The RL Primer You'll Finally Understand, Part 6: how a reasoning model is trained, end to end: DeepSeek-R1 and on-policy distillation. The DeepSeek-R1 pipeline map: the base model, the R1-Zero proof run (15.6 -> 77.9), four stages (cold start, reasoning RL, rejection sampling and fine-tuning from the base, RL on all prompts) ending in R1 at 79.8, and distilled students. AIME 2024 pass@1, %, DeepSeek-R1 paper v2. Under it, a student writes and a teacher scores every token."
 ---
 
-{% include embed/youtube.html id='9OdZ2l4xd5M' %}
-
 > **The series**
 > 1. [GRPO and DeepSeek-R1](/2026/12/rl-primer-1-grpo-deepseek-r1/)
 > 2. [PPO, RLHF, DPO](/2026/12/rl-primer-2-ppo-rlhf-dpo/)
@@ -23,6 +21,8 @@ image:
 > 
 > Videos: [the RL Primer playlist](https://www.youtube.com/playlist?list=PLeIRgjzoRB9k). All parts: [posts tagged rl-primer](/tags/rl-primer/).
 {: .prompt-info }
+
+{% include embed/youtube.html id='9OdZ2l4xd5M' %}
 
 This post follows one reasoning model, DeepSeek-R1, through every stage of its training: from a pretrained base model to the model people chat with, and to the small models copied from it. [Part 1](/2026/12/rl-primer-1-grpo-deepseek-r1/#deepseek-r1-and-the-switches) told the short version: its loop, run on a base model with a rule as the reward, lifted the score on a competition math test from 15.6% to 77.9%. That run is R1-Zero, and it is not the model people chat with. That model, R1, went through four stages of its own. Here is every stage, with Part 1's clips question (Natalia sold 48 clips in April and half as many in May; how many in all? The stored answer is 72) followed through all of them: at each stage, what the model writes and what the reward returns. It ends with the other way to learn from a teacher, on-policy distillation, which DeepSeek's V4 report uses in place of its mixed RL stage.
 

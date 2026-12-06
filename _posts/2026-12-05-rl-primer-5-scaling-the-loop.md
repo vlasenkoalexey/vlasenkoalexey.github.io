@@ -11,8 +11,6 @@ image:
   alt: "The RL Primer You'll Finally Understand, Part 5: scaling the loop. Two timelines. Synchronous: eight episodes start together, the samplers and the trainer idle until the longest one ends. Fully asynchronous: the sampler lanes packed with episodes in four weights-version colours, new weights pushed after each train block, one episode too old and dropped."
 ---
 
-{% include embed/youtube.html id='232q08DeCV0' %}
-
 > **The series**
 > 1. [GRPO and DeepSeek-R1](/2026/12/rl-primer-1-grpo-deepseek-r1/)
 > 2. [PPO, RLHF, DPO](/2026/12/rl-primer-2-ppo-rlhf-dpo/)
@@ -23,6 +21,8 @@ image:
 > 
 > Videos: [the RL Primer playlist](https://www.youtube.com/playlist?list=PLeIRgjzoRB9k). All parts: [posts tagged rl-primer](/tags/rl-primer/).
 {: .prompt-info }
+
+{% include embed/youtube.html id='232q08DeCV0' %}
 
 This post is about running the RL training loop at scale for an agent: the environments and sandboxes it works in, and, at the centre, how the **samplers** and the **trainer** share the hardware: what goes wrong when they take turns, and three ways to overlap them, up to **fully asynchronous training**, where generation keeps running while the trainer trains on data that is slightly old. We follow the same bug as [Part 4](/2026/12/rl-primer-4-training-an-agent-with-rl/): in the scrapy library, a response with the content type `application/json-amazonui-streaming` comes back as a plain `Response` instead of a `TextResponse`, and the fix is one added line in a table. A coding agent such as DeepSWE, the agent Part 4 followed, makes eight attempts at a task like this in one training step. Each attempt, from the bug report to the test result, is one **episode**.
 

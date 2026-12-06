@@ -10,8 +10,6 @@ image:
   alt: "The RL Primer You'll Finally Understand, Part 2: PPO, RLHF, DPO. The sampling loop with a reward model as scorer, a critic for the advantage and a frozen reference on a KL leash, and DPO training on chosen and rejected pairs with no sampling"
 ---
 
-{% include embed/youtube.html id='Lz7vKH0hf4M' %}
-
 > **The series**
 > 1. [GRPO and DeepSeek-R1](/2026/12/rl-primer-1-grpo-deepseek-r1/)
 > 2. PPO, RLHF, DPO (this post)
@@ -22,6 +20,8 @@ image:
 > 
 > Videos: [the RL Primer playlist](https://www.youtube.com/playlist?list=PLeIRgjzoRB9k). All parts: [posts tagged rl-primer](/tags/rl-primer/).
 {: .prompt-info }
+
+{% include embed/youtube.html id='Lz7vKH0hf4M' %}
 
 This post is about PPO, RLHF and DPO: how each one trains a language model, and why each one exists. [Part 1](/2026/12/rl-primer-1-grpo-deepseek-r1/) built GRPO, the method behind DeepSeek-R1, one part at a time. As Part 1 ran it, it has no critic and no reward model: our example's score came from a short rule. The methods here add parts. PPO, as it is usually run, adds a network that predicts the score before the answer is finished. RLHF adds a network that gives the score when no rule can. And DPO takes the same human preferences and removes the sampling loop altogether. Each part fixes a problem you will have just seen, and each one has a price. We keep the same training loop the whole way and change only the lines each method changes, formula first and code after it.
 

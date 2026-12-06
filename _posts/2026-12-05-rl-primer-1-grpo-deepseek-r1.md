@@ -10,8 +10,6 @@ image:
   alt: "The RL Primer You'll Finally Understand, Part 1: GRPO and DeepSeek-R1. The loop: eight sampled answers scored 1 0 0 1 0 0 1 0, advantages around the group mean 0.375, the trained actor, a frozen reference on a KL leash, and the weight sync to the sampler."
 ---
 
-{% include embed/youtube.html id='SFqPPQ7K-Sg' %}
-
 > **The series**
 > 1. GRPO and DeepSeek-R1 (this post)
 > 2. [PPO, RLHF, DPO](/2026/12/rl-primer-2-ppo-rlhf-dpo/)
@@ -22,6 +20,8 @@ image:
 > 
 > Videos: [the RL Primer playlist](https://www.youtube.com/playlist?list=PLeIRgjzoRB9k). All parts: [posts tagged rl-primer](/tags/rl-primer/).
 {: .prompt-info }
+
+{% include embed/youtube.html id='SFqPPQ7K-Sg' %}
 
 RL papers read like another language to me. I can read a PyTorch training loop without thinking about it, but a page of policy-gradient notation takes me a long time, and most of it turns out to be a few dozen lines of code once you find them. So this series translates: it takes one question, how can a language model learn from a score instead of from an answer to copy, and builds the answer one line of code at a time. This first part builds GRPO, the training loop behind DeepSeek-R1. Every formula is stated once with its symbols named, and the code that implements it follows. You only need to know how a language model is trained and what fine-tuning is.
 
