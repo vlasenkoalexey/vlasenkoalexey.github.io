@@ -1,6 +1,6 @@
 ---
 title: "The RL Primer You'll Finally Understand, Part 4: Training an Agent with RL: ReTool and DeepSWE"
-date: 2026-12-05 22:03:00 -0800
+date: 2026-12-05 22:04:00 -0800
 description: "What changes in the RL training loop when the model calls tools and the answer becomes a long episode: ReTool's one tool call, then DeepSWE, a coding agent trained with RL, followed through one real scrapy bug, seven tests and one number, line by line in PyTorch; and how to run both on verl."
 categories: [Machine Learning, Reinforcement Learning]
 tags: [rl-primer, pytorch, reinforcement-learning, agents, grpo, deepswe, retool, post-training]

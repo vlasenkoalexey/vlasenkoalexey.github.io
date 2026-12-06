@@ -1,6 +1,6 @@
 ---
 title: "The RL Primer You'll Finally Understand, Part 5: Scaling the Loop"
-date: 2026-12-05 22:02:00 -0800
+date: 2026-12-05 22:05:00 -0800
 description: "How the RL training loop runs at scale for a coding agent: environments and sandboxes, samplers and a trainer (colocated or not), the straggler, three ways to overlap generation and training (streaming, one step off, fully asynchronous) and how they compare, stale data (the ratio, the clip, a staleness cap, AReaL's decoupled objective), framework defaults, and rewards that hold up, line by line in PyTorch."
 categories: [Machine Learning, Reinforcement Learning]
 tags: [rl-primer, pytorch, reinforcement-learning, agents, asynchronous-rl, sandboxes, verl, areal, tunix, post-training]

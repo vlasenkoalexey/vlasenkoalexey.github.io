@@ -1,6 +1,6 @@
 ---
 title: "The RL Primer You'll Finally Understand, Part 6: How a Reasoning Model Is Trained, End to End: DeepSeek-R1 and On-Policy Distillation"
-date: 2026-12-05 22:01:00 -0800
+date: 2026-12-05 22:06:00 -0800
 description: "Every stage of DeepSeek-R1's training, from a pretrained base model to the chat model and the small models copied from it: R1-Zero, the cold start, RL with a language rule, the RL model as a data factory, the restart from the base, rules and reward models, and distillation. With the bill, the reward at each stage as code, and the scores after each stage. Then on-policy distillation, where the student writes and a teacher scores every token."
 categories: [Machine Learning, Reinforcement Learning]
 tags: [rl-primer, pytorch, reinforcement-learning, grpo, deepseek-r1, reward-models, distillation, on-policy-distillation, post-training]
