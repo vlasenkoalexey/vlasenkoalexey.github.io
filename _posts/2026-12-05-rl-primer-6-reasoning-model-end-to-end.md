@@ -1,5 +1,6 @@
 ---
 title: "The RL Primer You'll Finally Understand, Part 6: How a Reasoning Model Is Trained, End to End: DeepSeek-R1 and On-Policy Distillation"
+list_title: "The RL Primer, Part 6: How a Reasoning Model Is Trained, End to End: DeepSeek-R1 and On-Policy Distillation"
 date: 2026-12-05 22:06:00 -0800
 description: "Every stage of DeepSeek-R1's training, from a pretrained base model to the chat model and the small models copied from it: R1-Zero, the cold start, RL with a language rule, the RL model as a data factory, the restart from the base, rules and reward models, and distillation. With the bill, the reward at each stage as code, and the scores after each stage. Then on-policy distillation, where the student writes and a teacher scores every token."
 categories: [Machine Learning, Reinforcement Learning]
@@ -27,7 +28,7 @@ This is the open recipe, published by DeepSeek in the DeepSeek-R1 paper ([arXiv 
 
 The pipeline listing and the snippets labelled "ours" are written for this post, and every number printed under a snippet comes from running it. The paper has two arXiv versions that differ in places: v1 (January 2025) and v2 (January 2026, the Nature paper with its supplement). Numbers here are from v2 unless v1 is named.
 
-_The video for this part is being finalized and will be embedded here shortly; the other parts are in [the RL Primer playlist](https://www.youtube.com/playlist?list=PLeIRgjzoRB9k)._
+{% include embed/youtube.html id='9OdZ2l4xd5M' %}
 
 ## The map: one base, one proof run, two rounds, and a copy
 

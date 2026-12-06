@@ -1,5 +1,6 @@
 ---
 title: "The RL Primer You'll Finally Understand, Part 1: GRPO and DeepSeek-R1"
+list_title: "The RL Primer, Part 1: GRPO and DeepSeek-R1"
 date: 2026-12-05 22:01:00 -0800
 categories: [Machine Learning, Reinforcement Learning]
 tags: [rl-primer, pytorch, reinforcement-learning, grpo, deepseek-r1, verl, post-training]

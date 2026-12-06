@@ -1,5 +1,6 @@
 ---
 title: "The RL Primer You'll Finally Understand, Part 2: PPO, RLHF, DPO"
+list_title: "The RL Primer, Part 2: PPO, RLHF, DPO"
 date: 2026-12-05 22:02:00 -0800
 categories: [Machine Learning, Reinforcement Learning]
 tags: [rl-primer, pytorch, reinforcement-learning, ppo, rlhf, dpo, verl, post-training]

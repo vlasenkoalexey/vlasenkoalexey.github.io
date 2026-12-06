@@ -1,5 +1,6 @@
 ---
 title: "The RL Primer You'll Finally Understand, Part 3: GAE, from Games to Agents"
+list_title: "The RL Primer, Part 3: GAE, from Games to Agents"
 date: 2026-12-05 22:03:00 -0800
 description: "How PPO judges each move: GAE, the generalized advantage estimator, explained from the intuition down on a six-square game, then followed to language models and to multi-turn agents that call tools: what the loss masks out (the tool's output), and where the rewards go."
 categories: [Machine Learning, Reinforcement Learning]
