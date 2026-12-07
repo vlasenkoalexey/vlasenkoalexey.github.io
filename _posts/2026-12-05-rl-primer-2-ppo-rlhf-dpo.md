@@ -835,6 +835,7 @@ _The opinions expressed here are solely my own and do not express the views or o
 <!-- The front-matter image is kept for the home-page card and link previews; hide it on the post page. -->
 <!-- The theme sets white-space: nowrap on table cells, so a wide table gets a horizontal scrollbar. Let cells wrap in this post. -->
 <style>
+  .content mjx-container[display="true"] { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; }
   article header .preview-img, article header .preview-img + figcaption { display: none; }
   .content .table-wrapper > table thead th,
   .content .table-wrapper > table tbody tr td { white-space: normal; vertical-align: top; }
