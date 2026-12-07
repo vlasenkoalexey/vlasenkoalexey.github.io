@@ -1,9 +1,11 @@
 ---
 title: "The RL Primer You'll Finally Understand: RLHF, PPO, GRPO, DPO"
 date: 2026-11-15
-hidden: true
-categories: [Machine Learning, Reinforcement Learning]
-tags: [rl-primer, pytorch, reinforcement-learning, rlhf, ppo, grpo, dpo, verl, post-training]
+layout: post
+permalink: /2026/11/rl-primer-rlhf-ppo-grpo-dpo/
+toc: true
+comments: false
+# Deprecated: kept at its address, but not a post any more, so it is in no list, tag or feed.
 math: true
 image:
   path: /assets/images/rl-primer-rlhf-ppo-grpo-dpo/hero.png
@@ -19,7 +21,7 @@ image:
 > 5. [Scaling the Loop](/2026/12/rl-primer-5-scaling-the-loop/)
 > 6. [How a Reasoning Model Is Trained: DeepSeek-R1 and On-Policy Distillation](/2026/12/rl-primer-6-reasoning-model-end-to-end/)
 >
-> Videos: [the RL Primer playlist](https://www.youtube.com/playlist?list=PLeIRgjzoRB9k). All parts: [posts tagged rl-primer](/tags/rl-primer/). The original post is kept below as it was.
+> Videos: [the RL Primer playlist](https://www.youtube.com/playlist?list=PLeIRgjzoRB9k). All parts: [posts tagged rl-primer](/tags/rl-primer/). This older post is no longer maintained; it is kept below as it was.
 {: .prompt-info }
 
 RL papers read like another language to me. I can read a PyTorch training loop without thinking about it, but a page of policy-gradient notation takes me a long time, and most of it turns out to be a few dozen lines of code once you find them. So I took one math question, followed it through the training loop of an open-source RL framework, and wrote down every model in the loop, what it computes, and every number that moves between them. This post is that walk-through: each formula is stated once with its symbols named, and the code that implements it follows.
