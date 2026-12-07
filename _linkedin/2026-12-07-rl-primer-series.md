@@ -1,6 +1,6 @@
 ---
-date: 2026-12-08
-url: # TODO: paste LinkedIn permalink after posting
+date: 2026-12-07
+url: https://www.linkedin.com/feed/update/urn:li:activity:7535756692257505280/
 title: "The RL Primer You'll Finally Understand (video series)"
 video_url: https://www.youtube.com/playlist?list=PLeIRgjzoRB9k
 post_url: https://vlasenkoalexey.github.io/tags/rl-primer/
