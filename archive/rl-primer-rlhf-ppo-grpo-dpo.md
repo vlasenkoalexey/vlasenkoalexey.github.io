@@ -1,6 +1,7 @@
 ---
 title: "The RL Primer You'll Finally Understand: RLHF, PPO, GRPO, DPO"
 date: 2026-11-15
+description: "Superseded by the RL Primer series (December 2026); kept for existing links."
 layout: post
 permalink: /2026/11/rl-primer-rlhf-ppo-grpo-dpo/
 toc: true
@@ -12,7 +13,7 @@ image:
   alt: "The RL Primer You'll Finally Understand: PPO, GRPO and DPO, one prompt followed through the training loop"
 ---
 
-> **Update, December 2026: this primer has been rewritten as a series.** The series goes step by step, with more code and worked examples, and adds GAE, agents, scaling and a full reasoning-model pipeline. Start with Part 1.
+> **This post is superseded by a new series (December 2026).** It is kept here for existing links, but it is no longer maintained. The series covers the same material step by step, with more code and worked examples, and adds GAE, agents, scaling and a full reasoning-model pipeline. Start with Part 1.
 >
 > 1. [GRPO and DeepSeek-R1](/2026/12/rl-primer-1-grpo-deepseek-r1/)
 > 2. [PPO, RLHF, DPO](/2026/12/rl-primer-2-ppo-rlhf-dpo/)
@@ -21,8 +22,8 @@ image:
 > 5. [Scaling the Loop](/2026/12/rl-primer-5-scaling-the-loop/)
 > 6. [How a Reasoning Model Is Trained: DeepSeek-R1 and On-Policy Distillation](/2026/12/rl-primer-6-reasoning-model-end-to-end/)
 >
-> Videos: [the RL Primer playlist](https://www.youtube.com/playlist?list=PLeIRgjzoRB9k). All parts: [posts tagged rl-primer](/tags/rl-primer/). This older post is no longer maintained; it is kept below as it was.
-{: .prompt-info }
+> Videos: [the RL Primer playlist](https://www.youtube.com/playlist?list=PLeIRgjzoRB9k). All parts: [posts tagged rl-primer](/tags/rl-primer/).
+{: .prompt-warning }
 
 RL papers read like another language to me. I can read a PyTorch training loop without thinking about it, but a page of policy-gradient notation takes me a long time, and most of it turns out to be a few dozen lines of code once you find them. So I took one math question, followed it through the training loop of an open-source RL framework, and wrote down every model in the loop, what it computes, and every number that moves between them. This post is that walk-through: each formula is stated once with its symbols named, and the code that implements it follows.
 
