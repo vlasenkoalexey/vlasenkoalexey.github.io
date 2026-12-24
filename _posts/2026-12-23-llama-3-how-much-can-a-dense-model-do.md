@@ -1,6 +1,6 @@
 ---
 title: "Llama 3: How Much Can a Dense Model Do?"
-date: 2026-12-24 12:01:00 -0800
+date: 2026-12-23 17:30:00 -0800
 description: "Llama 3 8B read the way an engineer reads a model: what changed from GPT-2 and why, each change in PyTorch from the official code (RMSNorm, the gated SwiGLU feed-forward, grouped-query attention and what the cache stores, rotary positions, the vocabulary), then 15 trillion tokens of training, the chat format, fine-tuning on replies, and where its 8,030,261,248 parameters sit."
 categories: [Machine Learning, Model Architectures]
 tags: [model-architectures, llama-3, transformers, attention, llm]
