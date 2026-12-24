@@ -25,13 +25,13 @@ This post keeps to what I would come back to look up: attention walked line by l
 
 ## The model in one picture
 
+![GPT-2 small drawn bottom to top as one column: text, the tokenizer (byte-level BPE), the token embedding wte with the position embedding wpe added to it, then one block drawn out and repeated 12 times (LayerNorm ln_1, self-attention attn, add; LayerNorm ln_2, MLP mlp, add), the final LayerNorm ln_f, and the output layer, tied to the token embedding by a dashed line, giving next-token logits. One short line beside each stage: text is cut into tokens; each token becomes 768 numbers; plus a vector for its position; each token reads the ones before it; each token is transformed alone; a score for each of 50,257 tokens.](/assets/images/gpt-2-how-much-of-the-transformer-is-attention/model.png)
+
+_GPT-2 small, bottom to top: one block repeated 12 times between the embeddings and the output layer, which reuses the token embedding table._
+
 A language model gives a probability for every possible next token. GPT-2 small cuts text into **tokens**, pieces with integer ids from a vocabulary of 50,257. Each id selects a row of a learned table, the **token embedding** `wte` (768 numbers per token), and a second learned table, the **position embedding** `wpe` (1,024 rows), adds a vector for each position, because attention by itself does not see the order of tokens. These vectors pass up through 12 identical blocks. At the top, a final layer norm `ln_f` and the output layer turn each token's vector into 50,257 scores, the **logits**, which a softmax turns into probabilities. The output layer has no matrix of its own: it scores each token by the dot product with that token's row of `wte` (`logits = h @ self.wte.weight.T`), which saves a second table of the same size.
 
 Our running example is the sentence "The transformer block is the reference design.", 8 tokens.
-
-![The GPT-2 model bottom to top: tokenizer, wte, wpe, 12 pre-norm blocks, ln_f, an output layer tied to wte. On the right, the sentence's 8 tokens with their ids, the lookup into wte giving shape [1, 8, 768], and the top three next tokens after 'The transformer block is': a 7.5%, not 3.0%, the 2.8%.](/assets/images/gpt-2-how-much-of-the-transformer-is-attention/model-map.png)
-
-_The whole model with the sentence we follow (the numbered stops on the left are the video's route)._
 
 Each block has two branches, and each adds its result to its input instead of replacing it:
 

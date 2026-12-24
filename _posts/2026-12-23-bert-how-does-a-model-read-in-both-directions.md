@@ -27,11 +27,17 @@ This post builds on the [GPT-2 post](/2026/12/gpt-2-how-much-of-the-transformer-
 
 ## The model in one picture
 
+![BERT-Base drawn bottom to top as one column: text, the WordPiece tokenizer, the token embedding with the position embedding and the segment embedding added to it, a LayerNorm on the sum, then one encoder layer drawn out and repeated 12 times (self-attention, add, LayerNorm; MLP, add, LayerNorm: the norm after each add), giving one vector per token, with the pooler on [CLS] as a side branch for one vector for the whole input. One short line beside each stage: text is cut into tokens (30,522); each token becomes 768 numbers; plus its position and its sentence; each token reads all the others; each token is transformed alone.](/assets/images/bert-how-does-a-model-read-in-both-directions/model.png)
+
+_BERT-Base, bottom to top: three embeddings summed and normalized, one layer repeated 12 times with the norm after each add, and vectors at the output: no next-token layer._
+
+BERT is the encoder of the 2017 transformer, the half that reads the whole input; GPT and GPT-2 kept the decoder, the half that writes. Read bottom to top, WordPiece turns text into token ids, and each token starts as the sum of a token, a segment and a position embedding, normalized once. Twelve encoder layers then refine all tokens together, each with attention and an MLP. At the top come one vector per token, a pooler on the first token (a special `[CLS]` token), and a small head for the task. BERT-Base has GPT-2 small's shape, 12 layers of width 768 with 12 heads, takes at most 512 tokens and has about 110 million parameters.
+
+### Next to GPT-2
+
 ![GPT-2 small and BERT-Base drawn bottom to top, side by side, shared parts muted. BERT: text, WordPiece, token, position and segment embeddings, a LayerNorm, 12 post-norm encoder layers, then a pooler with the NSP head and an MLM head. Five numbered markers: 1 input built for pairs, 2 mask open in both directions, 3 norm after the add, 4 vectors out with a task head on top, 5 training fills in the blanks.](/assets/images/bert-how-does-a-model-read-in-both-directions/model-map.png)
 
 _BERT-Base next to GPT-2 small: the same parts, muted, and the five differences, numbered._
-
-BERT is the encoder of the 2017 transformer, the half that reads the whole input; GPT and GPT-2 kept the decoder, the half that writes. Read bottom to top, WordPiece turns text into token ids, and each token starts as the sum of a token, a segment and a position embedding, normalized once. Twelve encoder layers then refine all tokens together, each with attention and an MLP. At the top come one vector per token, a pooler on the first token (a special `[CLS]` token), and a small head for the task. BERT-Base has GPT-2 small's shape, 12 layers of width 768 with 12 heads, takes at most 512 tokens and has about 110 million parameters.
 
 The parts that did not change are explained in the [GPT-2 post](/2026/12/gpt-2-how-much-of-the-transformer-is-attention/). Five things differ, and each has a section below:
 
