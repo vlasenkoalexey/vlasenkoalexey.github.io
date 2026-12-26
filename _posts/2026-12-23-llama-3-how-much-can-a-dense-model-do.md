@@ -14,6 +14,7 @@ image:
 > 1. [GPT-2: How Much of the Transformer Is Attention?](/2026/12/gpt-2-how-much-of-the-transformer-is-attention/)
 > 2. [BERT: How Does a Model Read in Both Directions?](/2026/12/bert-how-does-a-model-read-in-both-directions/)
 > 3. Llama 3: How Much Can a Dense Model Do? (this post)
+> 4. [Llama 3.1: How Did 8K Become 128K?](/2026/12/llama-3-1-how-did-8k-become-128k/)
 >
 > Videos: [The Evolution of Model Architectures playlist](https://www.youtube.com/playlist?list=PLMq0mLmm2bto). All posts: [posts tagged model-architectures](/tags/model-architectures/).
 {: .prompt-info }
@@ -337,7 +338,7 @@ _meta-llama/llama3 at a0940f9, `llama/model.py` lines 154-160 (dedented). `n_loc
 
 This is **rotary position embedding** (RoPE). The score between two tokens then depends on how far apart they are, not on where in the text they sit. The rotation table `freqs_cis` is computed once and has no parameters, and keys enter the cache already rotated, so a cached key is never touched again.
 
-A single number, the base, sets the rotation speeds. Llama 2 used 10,000 and Llama 3 uses 500,000, which the paper says better supports longer contexts. How a rotation achieves this, and how Llama 3.1 stretched the context sixteen times, needs a careful explanation of its own, which this post does not attempt. No table runs out, but the trained model supports 8,192 tokens.
+A single number, the base, sets the rotation speeds. Llama 2 used 10,000 and Llama 3 uses 500,000, which the paper says better supports longer contexts. How a rotation achieves this, and how Llama 3.1 stretched the context sixteen times, needs a careful explanation of its own, which is the subject of the [Llama 3.1 post](/2026/12/llama-3-1-how-did-8k-become-128k/). No table runs out, but the trained model supports 8,192 tokens.
 
 ## The vocabulary and the output layer
 
@@ -501,7 +502,7 @@ The feed-forward layers hold 70% of the model, against 46% in GPT-2 small, and a
 
 Of the three things to watch at the end of the GPT-2 post, the position table is gone. Full attention is unchanged, so the work still grows with the square of the length, and the dense feed-forward is larger, with every token passing through all of it. The cache, not on that list, is four times smaller but still grows with every token in every layer.
 
-Full attention and the dense feed-forward are where later models went. Llama 3.1 kept this block and stretched the context to 128K tokens. Llama 4, a year later, went after both: mixture-of-experts layers, in which each token uses only part of the feed-forward, and attention that in most layers reads only a chunk of the context. If I had to serve Llama 3, I would watch two numbers: how many conversations fit beside the weights, and how long those conversations get.
+Full attention and the dense feed-forward are where later models went. [Llama 3.1](/2026/12/llama-3-1-how-did-8k-become-128k/) kept this block and stretched the context to 128K tokens. Llama 4, a year later, went after both: mixture-of-experts layers, in which each token uses only part of the feed-forward, and attention that in most layers reads only a chunk of the context. If I had to serve Llama 3, I would watch two numbers: how many conversations fit beside the weights, and how long those conversations get.
 
 ## Sources
 

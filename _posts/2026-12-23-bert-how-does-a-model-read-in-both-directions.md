@@ -14,6 +14,7 @@ image:
 > 1. [GPT-2: How Much of the Transformer Is Attention?](/2026/12/gpt-2-how-much-of-the-transformer-is-attention/)
 > 2. BERT: How Does a Model Read in Both Directions? (this post)
 > 3. [Llama 3: How Much Can a Dense Model Do?](/2026/12/llama-3-how-much-can-a-dense-model-do/)
+> 4. [Llama 3.1: How Did 8K Become 128K?](/2026/12/llama-3-1-how-did-8k-become-128k/)
 >
 > Videos: [The Evolution of Model Architectures playlist](https://www.youtube.com/playlist?list=PLMq0mLmm2bto). All posts: [posts tagged model-architectures](/tags/model-architectures/).
 {: .prompt-info }
