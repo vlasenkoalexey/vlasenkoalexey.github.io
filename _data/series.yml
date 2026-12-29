@@ -1,0 +1,53 @@
+# The teaching series, in the order the home page and /series/ show them.
+# A post belongs to a series when it carries the series' tag; parts are ordered by date.
+# A series with no published post is left out of the lists.
+#   id        page address: /series/<id>/ (the page itself is series/<id>.md)
+#   tag       the tag that marks the posts of the series
+#   pitch     one or two sentences for the card and the series page
+#   playlist  YouTube playlist (optional)
+#   image     card image (optional; default: the image of Part 1)
+
+- id: model-architectures
+  tag: model-architectures
+  title: "The Evolution of Model Architectures"
+  short_title: "Model Architectures"
+  pitch: >-
+    One model per post, read the way an engineer reads a model: what changed from the one
+    before, why, and the code. GPT-2, BERT, Llama 3 and Llama 3.1 so far.
+  playlist: "https://www.youtube.com/playlist?list=PLMq0mLmm2bto"
+
+- id: how-large-models-are-trained
+  tag: how-large-models-are-trained
+  title: "How Large Models Are Trained"
+  short_title: "How Large Models Are Trained"
+  pitch: >-
+    What a large training run costs and why: how a budget is split between parameters and
+    tokens, and how the arithmetic turns into days on real hardware.
+
+- id: rl-primer
+  tag: rl-primer
+  title: "The RL Primer You'll Finally Understand"
+  short_title: "The RL Primer"
+  pitch: >-
+    Reinforcement learning for language models, taught from a PyTorch training loop and not
+    from notation: GRPO, PPO, GAE, agents that call tools, scaling the loop, and DeepSeek-R1
+    end to end.
+  playlist: "https://www.youtube.com/playlist?list=PLeIRgjzoRB9k"
+
+- id: compiler-concepts
+  tag: compiler-concepts
+  title: "Compiler Concepts for ML Engineers"
+  short_title: "Compiler Concepts"
+  pitch: >-
+    What happens between your model code and machine code: what LLVM decides, how lowering
+    works, how to know a rewrite kept the meaning, and who decides what is fast.
+  playlist: "https://www.youtube.com/playlist?list=PLFaQbwyMu8WM"
+
+- id: autoresearch
+  tag: autoresearch
+  title: "Autoresearch: Agents That Optimize Models"
+  short_title: "Autoresearch"
+  pitch: >-
+    A project log: an agent loop that profiles a model on TPUs, proposes an optimization,
+    measures it and keeps what works. From the first loop to a production setup, other
+    agents, grounded code wikis and writing Pallas kernels.

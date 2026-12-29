@@ -125,7 +125,9 @@ pwa:
     deny_paths:
       # - "/example"
 
-paginate: 10
+# The home page is the series list, not a paged feed (/posts/ lists every post); the theme
+# still needs the setting, so it is set high enough that no /pageN/ is made.
+paginate: 1000
 
 # The base URL of your site
 baseurl: ""

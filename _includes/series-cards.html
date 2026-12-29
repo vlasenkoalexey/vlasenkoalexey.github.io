@@ -1,0 +1,46 @@
+{%- comment -%}
+  The grid of series cards, one per entry of _data/series.yml that has at least one post.
+  Used by the home page and by /series/.
+{%- endcomment -%}
+
+<div class="series-grid">
+  {% assign no_posts = '' | split: '' %}
+  {% for s in site.data.series %}
+    {% assign s_posts = site.tags[s.tag] | default: no_posts | sort: 'date' %}
+    {% if s_posts.size > 0 %}
+      {% assign s_first = s_posts | first %}
+      {% assign s_last = s_posts | last %}
+      {% assign s_url = '/series/' | append: s.id | append: '/' | relative_url %}
+      {% assign s_img = s.image | default: s_first.image.path | default: s_first.image %}
+
+      <article class="series-card">
+        {% if s_img %}
+          <a href="{{ s_url }}" class="series-img" tabindex="-1" aria-hidden="true">
+            <img src="{{ s_img | relative_url }}" alt="" loading="lazy">
+          </a>
+        {% endif %}
+
+        <div class="series-body">
+          <h2 class="series-title"><a href="{{ s_url }}">{{ s.title }}</a></h2>
+          <p class="series-pitch">{{ s.pitch }}</p>
+
+          <div class="series-meta">
+            <span><i class="far fa-file-lines fa-fw"></i> {{ s_posts.size }} {% if s_posts.size == 1 %}part{% else %}parts{% endif %}</span>
+            {% if s.playlist %}
+              <span><i class="fab fa-youtube fa-fw"></i> with videos</span>
+            {% endif %}
+            <span><i class="far fa-calendar fa-fw"></i> {{ s_last.date | date: '%b %Y' }}</span>
+          </div>
+
+          <div class="series-actions">
+            <a href="{{ s_first.url | relative_url }}" class="series-start">Start with Part 1</a>
+            <a href="{{ s_url }}">All parts</a>
+            {% if s.playlist %}
+              <a href="{{ s.playlist }}" target="_blank" rel="noopener">Playlist</a>
+            {% endif %}
+          </div>
+        </div>
+      </article>
+    {% endif %}
+  {% endfor %}
+</div>

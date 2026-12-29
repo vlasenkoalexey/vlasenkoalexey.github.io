@@ -1,0 +1,47 @@
+---
+layout: page
+# One series: its pitch, links, and the parts in reading order. The page names its series
+# with `series: <id>` (an id of _data/series.yml).
+---
+
+{% include lang.html %}
+
+{% assign s = site.data.series | where: 'id', page.series | first %}
+{% assign no_posts = '' | split: '' %}
+{% assign s_posts = site.tags[s.tag] | default: no_posts | sort: 'date' %}
+
+<h1 class="series-page-title">{{ page.title }}</h1>
+
+<div class="content">
+<p class="series-page-pitch">{{ s.pitch }}</p>
+
+<p class="series-page-links">
+  {% if s_posts.size > 0 %}
+    {% assign s_first = s_posts | first %}
+    <a href="{{ s_first.url | relative_url }}" class="series-start">Start with Part 1</a>
+  {% endif %}
+  {% if s.playlist %}
+    <a href="{{ s.playlist }}" target="_blank" rel="noopener"><i class="fab fa-youtube fa-fw"></i> Video playlist</a>
+  {% endif %}
+  <a href="{{ '/series/' | relative_url }}">All series</a>
+</p>
+
+{{ content }}
+</div>
+
+{% if s_posts.size > 0 %}
+  <div id="post-list" class="flex-grow-1 series-parts">
+    {% for post in s_posts %}
+      {% assign part_label = 'Part ' | append: forloop.index %}
+      {% comment %} "<series>, Part 3: <name>" is shown as "<name>" under the label "Part 3" {% endcomment %}
+      {% assign part_title = post.title %}
+      {% if part_title contains ', Part ' %}
+        {% assign head = part_title | split: ': ' | first %}
+        {% assign part_title = part_title | remove_first: head | remove_first: ': ' %}
+      {% endif %}
+      {% include post-card.html label=part_label title=part_title %}
+    {% endfor %}
+  </div>
+{% else %}
+  <p>The first part is coming soon.</p>
+{% endif %}

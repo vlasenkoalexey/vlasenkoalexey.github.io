@@ -1,0 +1,118 @@
+{%- comment -%}
+  One post card, as in the theme's home layout (jekyll-theme-chirpy 7.6.0), with two additions:
+  the title uses a post's `list_title` when it has one, and a series post gets a label
+  ("The RL Primer · Part 3") above the title.
+
+  Uses the variables `post` and `lang` of the calling template.
+  Arguments:
+    title: the card title (default: the post's list_title or title)
+    label: the label above the title (default: series and part number, if the post is in a series)
+{%- endcomment -%}
+
+{% assign card_label = include.label %}
+{% unless card_label %}
+  {% assign no_posts = '' | split: '' %}
+  {% for s in site.data.series %}
+    {% if post.tags contains s.tag %}
+      {% assign s_posts = site.tags[s.tag] | default: no_posts | sort: 'date' %}
+      {% for p in s_posts %}
+        {% if p.url == post.url %}
+          {% assign card_label = s.short_title | append: ' · Part ' | append: forloop.index %}
+        {% endif %}
+      {% endfor %}
+    {% endif %}
+  {% endfor %}
+{% endunless %}
+
+<article class="card-wrapper card">
+  <a href="{{ post.url | relative_url }}" class="post-preview row g-0 flex-md-row-reverse">
+    {% assign card_body_col = '12' %}
+
+    {% if post.image %}
+      {% assign src = post.image.path | default: post.image %}
+
+      {% if post.media_subpath %}
+        {% unless src contains '://' %}
+          {% assign src = post.media_subpath
+            | append: '/'
+            | append: src
+            | replace: '///', '/'
+            | replace: '//', '/'
+          %}
+        {% endunless %}
+      {% endif %}
+
+      {% assign lqip_attr = '' %}
+      {% if post.image.lqip %}
+        {% assign lqip = post.image.lqip %}
+
+        {% if post.media_subpath %}
+          {% unless lqip contains 'data:' %}
+            {% assign lqip = post.media_subpath
+              | append: '/'
+              | append: lqip
+              | replace: '///', '/'
+              | replace: '//', '/'
+            %}
+          {% endunless %}
+        {% endif %}
+
+        {% assign lqip_attr = 'lqip="' | append: lqip | append: '"' %}
+      {% endif %}
+
+      {% assign alt = post.image.alt | xml_escape | default: 'Preview Image' %}
+
+      <div class="col-md-5">
+        <div class="preview-img">
+          <img src="{{ src | relative_url }}" alt="{{ alt }}" loading="lazy">
+        </div>
+      </div>
+
+      {% assign card_body_col = '7' %}
+    {% endif %}
+
+    <div class="col-md-{{ card_body_col }}">
+      <div class="card-body d-flex flex-column">
+        {% if card_label %}
+          <div class="series-label">{{ card_label }}</div>
+        {% endif %}
+
+        <h1 class="card-title my-2 mt-md-0">
+          {{ include.title | default: post.list_title | default: post.title }}
+        </h1>
+
+        <div class="card-text content mt-0 mb-3">
+          <p>{% include post-summary.html %}</p>
+        </div>
+
+        <div class="post-meta flex-grow-1 d-flex align-items-end">
+          <div class="me-auto">
+            <!-- posted date -->
+            <i class="far fa-calendar fa-fw me-1"></i>
+            {% include datetime.html date=post.date lang=lang %}
+
+            <!-- categories -->
+            {% if post.categories.size > 0 %}
+              <i class="far fa-folder-open fa-fw me-1"></i>
+              <span class="categories">
+                {% for category in post.categories %}
+                  {{ category }}
+                  {%- unless forloop.last -%},{%- endunless -%}
+                {% endfor %}
+              </span>
+            {% endif %}
+          </div>
+
+          {% if post.pin %}
+            <div class="pin ms-1">
+              <i class="fas fa-thumbtack fa-fw"></i>
+              <span>{{ site.data.locales[lang].post.pin_prompt }}</span>
+            </div>
+          {% endif %}
+        </div>
+        <!-- .post-meta -->
+      </div>
+      <!-- .card-body -->
+    </div>
+  </a>
+</article>

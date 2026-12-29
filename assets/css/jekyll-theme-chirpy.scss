@@ -1,0 +1,268 @@
+---
+---
+
+@use 'abstracts/variables' with (
+  $theme: '{{ site.theme_mode }}'
+);
+
+/* prettier-ignore */
+@use 'main
+{%- if jekyll.environment == 'production' -%}
+  .bundle
+{%- endif -%}
+';
+
+/* append your custom style below */
+
+/* ---- Home page: intro, series cards, link to all posts ---- */
+
+/* The home page has no right-hand panel (Recently Updated, Trending Tags): the series cards
+   take the full width. The panel stays on every other page. */
+#main-wrapper .row:has(#home-series) {
+  > main {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+
+  > #panel-wrapper {
+    display: none !important;
+  }
+}
+
+/* No "Home" breadcrumb on the home page; the search box keeps its place on the right. */
+#main-wrapper:has(#home-series) #breadcrumb {
+  visibility: hidden;
+}
+
+#home-intro {
+  margin-top: 1rem;
+
+  .home-title {
+    font-size: 2rem;
+    line-height: 1.2;
+    margin: 0 0 0.6rem;
+
+    @media (max-width: 767px) {
+      font-size: 1.6rem;
+    }
+  }
+
+  .home-lead {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: var(--text-muted-color);
+    max-width: 46rem;
+    margin: 0;
+  }
+}
+
+.home-heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: 2.25rem 0 1rem;
+
+  h2 {
+    font-size: 1.3rem;
+    margin: 0;
+  }
+
+  span,
+  a {
+    font-size: 0.9rem;
+    color: var(--text-muted-color);
+  }
+
+}
+
+#post-list.all-posts {
+  margin-top: 1rem;
+}
+
+#home-more {
+  margin: 1.5rem 0 1rem;
+}
+
+.home-more-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 1rem 1.25rem;
+  border-radius: 0.625rem;
+  background: var(--card-bg);
+  box-shadow: var(--card-shadow);
+
+  &:hover {
+    text-decoration: none;
+
+    .home-more-title {
+      color: var(--link-color);
+    }
+  }
+
+  .home-more-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--heading-color);
+  }
+
+  .home-more-sub {
+    font-size: 0.88rem;
+    color: var(--text-muted-color);
+  }
+}
+
+.series-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+
+  @media (min-width: 768px) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.series-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 0.625rem;
+  overflow: hidden;
+  background: var(--card-bg);
+  box-shadow: var(--card-shadow);
+
+  .series-img {
+    display: block;
+    background: var(--img-bg);
+
+    img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 40 / 21;
+      object-fit: cover;
+      display: block;
+    }
+  }
+
+  .series-body {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    padding: 1.1rem 1.25rem 1.25rem;
+  }
+
+  .series-title {
+    font-size: 1.15rem;
+    line-height: 1.3;
+    margin: 0 0 0.5rem;
+
+    a {
+      color: var(--heading-color);
+      border-bottom: 0;
+
+      &:hover {
+        color: var(--link-color);
+        text-decoration: none;
+      }
+    }
+  }
+
+  .series-pitch {
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: var(--text-muted-color);
+    margin: 0 0 0.9rem;
+  }
+
+  .series-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    margin-top: auto;
+    font-size: 0.82rem;
+    color: var(--text-muted-color);
+  }
+
+  .series-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    margin-top: 0.9rem;
+    font-size: 0.9rem;
+
+    a:not(.series-start) {
+      border-bottom: 0;
+    }
+  }
+}
+
+a.series-start {
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--link-color) !important;
+  border-radius: 0.5rem;
+  color: var(--link-color);
+  font-weight: 600;
+
+  &:hover {
+    background: var(--link-color);
+    color: var(--card-bg);
+    text-decoration: none;
+  }
+}
+
+/* The label above a card title: "The RL Primer · Part 3" */
+#post-list .card .card-body .series-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--link-color);
+  margin-bottom: 0.35rem;
+}
+
+/* ---- A series page ---- */
+
+.series-index-lead {
+  color: var(--text-muted-color);
+  margin: 0 0 1.25rem;
+}
+
+.series-page-pitch {
+  font-size: 1.08rem;
+}
+
+.series-page-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+
+  a:not(.series-start) {
+    border-bottom: 0 !important;
+  }
+}
+
+#post-list.series-parts {
+  margin-top: 1.5rem;
+
+  /* full titles here, not clipped to two lines */
+  .card .card-body .card-title {
+    display: block;
+    -webkit-line-clamp: unset;
+    overflow: visible;
+  }
+}
+
+/* Post cards: show the whole image (the hero images carry the title, so a crop cuts letters).
+   The image keeps its 40:21 shape and the card is at least that tall. */
+@media (min-width: 768px) {
+  #post-list .card .post-preview > .col-md-5 {
+    align-self: center;
+
+    .preview-img {
+      height: auto;
+    }
+  }
+}

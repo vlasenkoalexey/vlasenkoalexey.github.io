@@ -1,0 +1,17 @@
+---
+layout: plain
+# Every post as a card, newest first (the list the home page used to show).
+---
+
+{% include lang.html %}
+
+<article class="px-1">
+  <h1 class="visually-hidden">Posts</h1>
+
+  <div id="post-list" class="flex-grow-1 all-posts">
+    {% assign posts = site.posts | where_exp: 'item', 'item.hidden != true' %}
+    {% for post in posts %}
+      {% include post-card.html %}
+    {% endfor %}
+  </div>
+</article>

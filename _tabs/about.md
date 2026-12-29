@@ -1,7 +1,7 @@
 ---
 # the default layout is 'page'
 icon: fas fa-info-circle
-order: 4
+order: 5
 ---
 
 I'm a Tech Lead Manager (TLM) on the **PyTorch TPU** team at Google, focused on **optimizing and scaling PyTorch models for training on TPUs**.
@@ -25,6 +25,6 @@ This blog is where I write up what I learn along the way: ML performance and pro
 
 ### Elsewhere
 
-- Résumé: [Oleksiy Vlasenko](https://docs.google.com/document/d/1Ni9wB-FX0eAdwY7DI8dZYlSxC11pyUHRJ_OENlwKj1c/edit)
+- Résumé: [Aleksey Vlasenko](https://docs.google.com/document/d/1Ni9wB-FX0eAdwY7DI8dZYlSxC11pyUHRJ_OENlwKj1c/edit)
 - GitHub: [vlasenkoalexey](https://github.com/vlasenkoalexey)
-- LinkedIn: [Oleksiy Vlasenko](https://www.linkedin.com/in/oleksiyvlasenko)
+- LinkedIn: [Aleksey Vlasenko](https://www.linkedin.com/in/oleksiyvlasenko)

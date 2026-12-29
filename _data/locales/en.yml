@@ -1,0 +1,5 @@
+# Additions to the theme's English strings (merged over the theme's _data/locales/en.yml):
+# names of the tabs this site adds, used by the sidebar and the page title.
+tabs:
+  series: Series
+  posts: Posts
