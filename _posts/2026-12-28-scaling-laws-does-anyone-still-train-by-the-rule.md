@@ -202,8 +202,15 @@ multiple = D / d_opt_for_n(N)
 ```
 {: file="Python, written for this post" }
 
+The large models first, up to early 2024:
+
+![The map with only the large dense models, each with its multiple of the line D ~ 20 x N. Far below the line: GPT-3 at 0.08, Gopher at 0.05 and PaLM 540B at 0.07. On the line or just above it: Chinchilla at 0.90, LLaMA 65B at 0.96, Llama 2 70B at 1.28 and DeepSeek LLM 67B at 1.33.](/assets/images/scaling-laws-does-anyone-still-train-by-the-rule/record-large.png)
+_The large models. The three from 2020 to early 2022 are far below the line; the four after them are close to it._
+
+Then the small and mid-size models, added to the same map:
+
 ![The full map of published models, parameters from 1B to 1T against training tokens from 100B to 100T, with the line D ~ 20 x N and parallel lines at 10 and 100 times it. GPT-3, Gopher and PaLM 540B are far below the line; Chinchilla, LLaMA 65B, Llama 2 70B and DeepSeek LLM 67B are on or just above it; small models from 1B to 10B, among them Llama 3 8B, Gemma, phi-3 and several Chinese models, sit 7 to about 175 times above it.](/assets/images/scaling-laws-does-anyone-still-train-by-the-rule/record-map.png)
-_The record. Parameters and tokens as published; multiples of the line are my computation._
+_The full record, with the small open models of 1 to 10 billion parameters in the shaded band. Parameters and tokens as published; multiples of the line are my computation._
 
 A caveat before the numbers: these are tokens processed. Tokenizers differ, repeated data counts again, and some runs include images or learn from a teacher model. Read the multiples as orders of magnitude, not as a ranking.
 
@@ -215,6 +222,7 @@ A caveat before the numbers: these are tokens processed. Tokenizers differ, repe
 | [LLaMA 65B](https://arxiv.org/abs/2302.13971v1) (2023) | 65B | 1.4T | 0.96 |
 | [Llama 2 70B](https://arxiv.org/abs/2307.09288v2) (2023) | 70B | 2T | 1.3 |
 | [DeepSeek LLM 67B](https://arxiv.org/abs/2401.02954v1) (2024) | 67B | 2T | 1.3 |
+| [Llama 3.1 405B](https://arxiv.org/abs/2407.21783) (2024) | 405B | 15.6T | 1.8 |
 | [LLaMA 7B](https://arxiv.org/abs/2302.13971v1) (2023) | 6.7B | 1T | 7 |
 | [Llama 2 7B](https://arxiv.org/abs/2307.09288v2) (2023) | 7B | 2T | 14 |
 | [Gemma 7B](https://arxiv.org/abs/2403.08295) (2024) | 8.5B | 6T | 34 |
@@ -224,6 +232,9 @@ A caveat before the numbers: these are tokens processed. Tokenizers differ, repe
 Three groups stand out. The large models up to early 2022 sit far below the line, at less than a tenth of the prescribed tokens. The largest model of each early Llama generation, and DeepSeek's first dense model, sit on it or just above. And the small models sit far above it: among the open models of 1 to 10 billion parameters since 2023 that state a definite token count, even the lowest is about seven times the line.
 
 The Llama dots also line up in horizontal rows. Llama 2 uses 2 trillion tokens for every size from 7 to 70 billion parameters. Llama 3 uses about 15 trillion for the 8 and 70 billion models, and the 405 billion model that followed got about the same. Once the token count is fixed for the whole family, tokens per parameter simply follows from the model's size, and the smaller the model, the further above the line it lands.
+
+![The same map with the Llama families highlighted. Llama 2 7B, 13B and 70B sit in a horizontal row at 2 trillion tokens, at 14, 7.4 and 1.28 times the line. Llama 3 8B, Llama 3 70B and Llama 3.1 405B sit in a row at about 15 trillion, at about 92, about 9.6 and 1.8 times the line.](/assets/images/scaling-laws-does-anyone-still-train-by-the-rule/llama-rows.png)
+_One token count per family gives horizontal rows. Only the largest size of each family comes near the line._
 
 Which brings back the question the law seemed to settle. If twenty tokens per parameter is compute-optimal, why give a small model ninety times that?
 
@@ -345,7 +356,19 @@ train_flops(37e9, 14.8e12)   # DeepSeek-V3 on active parameters: 3.3e24
 
 The research papers that fit scaling laws for these models ([1](https://arxiv.org/abs/2402.07871v1), [2](https://arxiv.org/abs/2501.12370v3), [3](https://arxiv.org/abs/2502.05172v2)) do the same, and the dense twenty-to-one rule does not carry over to them. On active parameters DeepSeek-V3 sits at 400 tokens per parameter, far above the line.
 
-Counted on *total* parameters it lands on the line, and so do a handful of other very large models. That looks like a rule, but it is mostly arithmetic. These labs train on roughly 10 to 20 trillion tokens whatever the size, and the line asks for that many tokens at about half a trillion to a trillion parameters. The [Ling family](https://arxiv.org/abs/2510.22115v2) shows it: three sizes on one budget of 20 trillion tokens, with the largest on the line and the smallest sixty times above it. No report says that ratio was the goal.
+Counted on *total* parameters it lands on the line, and so do seven other very large models, among them Kimi K2, Ling-1T and DeepSeek-V4-Pro:
+
+![The map from 10B to 2T parameters with mixture-of-experts models placed by their total parameters. Close to the line: Hunyuan-Large, Qwen3-Coder 480B, A.X K1, Hunyuan-TurboS, DeepSeek-V3, Ling-1T, Kimi K2 and DeepSeek-V4-Pro. Above it: GLM-4.5, MiniMax-M2, DeepSeek-V4-Flash at 5.3 times and Qwen3-235B at 7.3 times. A band marks 10 to 20 trillion tokens, which the line reaches at 470 billion and 940 billion parameters. DeepSeek-V3 is also shown at its 37 billion active parameters, far above the line.](/assets/images/scaling-laws-does-anyone-still-train-by-the-rule/moe-large.png)
+_The very large models, placed by total parameters. Eight of the 56 in my count are within 0.7 to 1.4 times the line, all of them above 380 billion parameters. The green band, 10 to 20 trillion tokens, is a common range and not a limit: several models are above it._
+
+That looks like a rule, but it is mostly arithmetic: the token count hardly depends on the size. Here are the 26 large models of 2025 and 2026 in my count, from smallest to largest:
+
+![A chart with one row per model: total parameters, active parameters, release month, a bar for its pretraining tokens, and its multiple of the Chinchilla law on total and on active parameters. Two rows from 2024 for reference: Llama 3.1 405B at 15.6T and DeepSeek-V3 at 14.8T. Then 26 mixture-of-experts models of 2025 and 2026 from Solar Open (102B total, 20T tokens) to DeepSeek-V4-Pro (1.6T total, 33T tokens). The bars show no trend with size; their median is 20T and the middle half runs from 15.6T to 26.5T. Blue marks for the tokens the law asks for grow steadily from about 2T to 34T, and meet the bars only near the largest models. On active parameters every model is 9.9 to 160 times the law.](/assets/images/scaling-laws-does-anyone-still-train-by-the-rule/large-models-tokens.png)
+_Bars: tokens as published. Blue marks: tokens the Chinchilla law asks for at that total size. The bars do not grow with the model; the marks do. Only models that publish both counts can be shown, so most closed models are missing._
+
+**Counted on active parameters, every one of these 26 models is far past the law: from about 10 to 160 times, typically about 40.** That does not mean they were trained 40 times too long. The law was fitted on dense models, which use every parameter for every token. Here the active parameters set the compute per token, but what the model learns is spread over all of its experts.
+
+The typical large model is trained on about 20 trillion tokens, and half of them fall between about 16 and 26 trillion. The line asks for that many tokens at roughly 0.7 to 1.2 trillion total parameters, so models near that size land on it. The [Ling family](https://arxiv.org/abs/2510.22115v2) shows it: three sizes on one budget of 20 trillion tokens, with the largest on the line and the smallest sixty times above it. No report says that ratio was the goal.
 
 ![Left: a count card: 56 mixture-of-experts models trained from scratch publish both counts; 8 are within 0.7 to 1.4 times the line on total parameters, all above 380B total; the median of all 56 is 5.3 times the line. Right: the map with a band from 10T to 20T tokens that crosses the line between 470B and 940B parameters, and the three Ling 2.0 models in a row at 20T tokens: Ling-mini 16B, Ling-flash 103B at x 8.9, and Ling-1T on the line.](/assets/images/scaling-laws-does-anyone-still-train-by-the-rule/moe-which-n.png)
 _One token budget, three sizes: only the largest lands on the line. Comparisons against the dense line are my computation._
@@ -366,7 +389,7 @@ So the map covers the stage with published numbers, and it is silent on the stag
 
 **Where does twenty come from?** From a table in the Chinchilla paper, divided out, not from its formula. The refitted formula now agrees with the table, with a wide range around it.
 
-**Who trained by it?** Two labs say they sized specific models by a scaling law: Google for Gemini 1.0 in 2023, and Meta for Llama 3.1 405B in 2024, with its own fit. Chinchilla and the largest Llama of each generation up to that one land between 20 and 40 tokens per parameter. Small models train far past it, and several reports say that is on purpose.
+**Who trained by it?** Two labs say they sized specific models by a scaling law: Google for Gemini 1.0 in 2023, and Meta for Llama 3.1 405B in 2024, with its own fit. Chinchilla and the largest Llama of each generation up to that one land between 20 and 40 tokens per parameter. Small models train far past it, and several reports say that is on purpose. For the large mixture-of-experts models of 2025 and 2026, the token count says more than the ratio: typically about 20 trillion, whatever the size.
 
 Two things this post did not ask. All of it is pretraining, not what comes after. And $$C = 6ND$$ counts the arithmetic of a run; how long that takes on real hardware is a separate question, and the subject of the next part.
 
@@ -382,6 +405,7 @@ As for the rule: if I had to plan a run, I would not start from twenty tokens pe
 - *Problems with Chinchilla Approach 2* (2026): [arXiv 2603.22339v3](https://arxiv.org/abs/2603.22339v3)
 - Model reports: [GPT-3](https://arxiv.org/abs/2005.14165v4), [Gopher](https://arxiv.org/abs/2112.11446v2), [PaLM](https://arxiv.org/abs/2204.02311v5), [LLaMA](https://arxiv.org/abs/2302.13971v1), [Llama 2](https://arxiv.org/abs/2307.09288v2), [The Llama 3 Herd of Models](https://arxiv.org/abs/2407.21783v3) (section 3.2.1), [Meta's Llama 3 announcement](https://ai.meta.com/blog/meta-llama-3/) (April 2024), [Gemini 1.0](https://arxiv.org/abs/2312.11805v5), [PaLM 2](https://arxiv.org/abs/2305.10403v3), [Gemma 2](https://arxiv.org/abs/2408.00118v3), [Phi-3](https://arxiv.org/abs/2404.14219v4), [DeepSeek LLM](https://arxiv.org/abs/2401.02954v1), [DeepSeek-V3](https://arxiv.org/abs/2412.19437v2)
 - Also on the map: [Megatron-Turing NLG](https://arxiv.org/abs/2201.11990), [Gemma](https://arxiv.org/abs/2403.08295), [Ling 2.0](https://arxiv.org/abs/2510.22115v2)
+- Large models of 2025 and 2026 in the token chart: [Solar Open](https://arxiv.org/abs/2601.07022v1), [Ling 2.0](https://arxiv.org/abs/2510.22115v2), [Llama 4](https://github.com/meta-llama/llama-models/blob/0e0b8c519242d5833d8c11bffc1232b77ad7f301/models/llama4/MODEL_CARD.md), [Nemotron 3 Super](https://arxiv.org/abs/2604.12374v1), [dots.llm1](https://arxiv.org/abs/2506.05767v1), [Step 3.5 Flash](https://arxiv.org/abs/2602.10604v2), [MiniMax-M2](https://arxiv.org/abs/2605.26494v2), [Qwen3](https://arxiv.org/abs/2505.09388v1), [K-EXAONE](https://arxiv.org/abs/2601.01739v2), [Nex N3-266B](https://arxiv.org/abs/2612.19608v1), [DeepSeek-V4](https://arxiv.org/abs/2606.19348v1), [Ling-Plus](https://arxiv.org/abs/2503.05139v2), [MiMo-V2-Flash](https://arxiv.org/abs/2601.02780v2), [Motif 3](https://arxiv.org/abs/2608.09119v1), [GLM-4.5](https://arxiv.org/abs/2508.06471v1), [Trinity Large](https://arxiv.org/abs/2602.17004v1), [Qwen3-Coder](https://qwenlm.github.io/blog/qwen3-coder/), [A.X K1](https://arxiv.org/abs/2601.09200v5), [Nemotron 3 Ultra](https://arxiv.org/abs/2606.15007v1), [Hunyuan-TurboS](https://arxiv.org/abs/2505.15431v3), [LongCat-Flash](https://arxiv.org/abs/2509.01322v2), [GLM-5](https://arxiv.org/abs/2602.15763v2), [Kimi K2](https://arxiv.org/abs/2507.20534v2)
 - Mixture-of-experts scaling laws: [arXiv 2402.07871v1](https://arxiv.org/abs/2402.07871v1), [arXiv 2501.12370v3](https://arxiv.org/abs/2501.12370v3), [arXiv 2502.05172v2](https://arxiv.org/abs/2502.05172v2)
 - Reinforcement learning stage: [DeepSeek-R1 in Nature](https://www.nature.com/articles/s41586-025-09422-z) (supplement), [OpenAI on o3](https://openai.com/index/introducing-o3-and-o4-mini/), [xAI on Grok 4](https://x.ai/news/grok-4), [ScaleRL](https://arxiv.org/abs/2510.13786v1)
 
