@@ -451,6 +451,8 @@ Later models kept the rotation and changed how it is used. Llama 4 leaves positi
 
 If I had to run or port Llama 3.1, I would watch three things. Which features share a plane has to match the weights, and a check on the diagonal will not catch a mismatch. The rescaling constants belong to the checkpoint, like a weight: for the small Llama 3.2 models the Hugging Face configs give a factor of 32 where Meta's code has 8. And the length actually used matters: a runtime that lets you go past the trained range gives no warning and no guarantee.
 
+Two later posts take Llama 3.1 405B as their example: [Scaling Laws: Does Anyone Still Train by the Rule?](/2026/12/scaling-laws-does-anyone-still-train-by-the-rule/) on how Meta chose its size and token count, and [The 6ND Rule: Why Did 27 Days of Math Take 78?](/2026/12/the-6nd-rule-why-did-27-days-of-math-take-78/) on how long the training took.
+
 ## Sources
 
 Papers:

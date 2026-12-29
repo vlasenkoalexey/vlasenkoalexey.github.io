@@ -23,6 +23,7 @@
   pitch: >-
     What a large training run costs and why: how a budget is split between parameters and
     tokens, and how the arithmetic turns into days on real hardware.
+  playlist: "https://www.youtube.com/playlist?list=PLbCfs8LJxJ78"
 
 - id: rl-primer
   tag: rl-primer
